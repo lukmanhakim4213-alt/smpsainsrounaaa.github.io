@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMP Sains Rouna — PPDB 2025/2026</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+  background: #ffffff;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full section style */
+section {
+  width: 100vw;
+  position: relative;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+/* NAVBAR */
+header {
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.9);
+  transition: background-color 0.4s ease;
+}
+header:hover {
+  background-color: rgba(255, 255, 255, 1);
+}
+
+/* LOGO BORDER */
+.gold-border {
+  border: 2px solid #d4af37;
+  transition: transform 0.3s ease;
+}
+.gold-border:hover {
+  transform: rotate(4deg) scale(1.05);
+}
+
+/* SHADOW & LAYER EFFECT */
+.shadow-soft {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07),
+              0 10px 25px rgba(0, 128, 96, 0.05);
+  transition: all 0.3s ease;
+}
+.shadow-soft:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1),
+              0 12px 40px rgba(0, 128, 96, 0.08);
+}
+
+/* NAV LINKS */
+.nav-link {
+  position: relative;
+  transition: color 0.3s, transform 0.3s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -3px;
+  background-color: #047857;
+  transition: width 0.3s;
+}
+.nav-link:hover {
+  color: #047857;
+  transform: translateY(-2px);
+}
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* TITLES */
+h2 span {
+  background: linear-gradient(90deg, #047857, #059669);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* BACKGROUND GRADIENTS FULL SCREEN */
+#about {
+  background: linear-gradient(to right, #ffffff, #f0fdf4);
+}
+#keunggulan {
+  background: linear-gradient(to bottom right, #ecfdf5, #ffffff);
+}
+#fasilitas {
+  background: linear-gradient(to top left, #ffffff, #ecfdf5);
+}
+#daftar {
+  background: linear-gradient(to bottom, #f0fff4, #ffffff);
+}
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(to right, #ecfdf5, #d1fae5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* ANIMATION */
+.fade-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+.fade-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+  </style>
+</head>
+
+<body class="antialiased text-gray-800">
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-50 border-b border-emerald-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#" class="flex items-center gap-3">
+          <img src="logo.png" alt="Logo SMP Sains Rouna" class="w-12 h-12 rounded-md gold-border shadow-soft" />
+          <div>
+            <div class="font-semibold text-lg text-emerald-800">SMP SAINS ROUNA</div>
+            <div class="text-xs text-gray-600">Islamic Boarding School</div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm">
+          <a href="#about" class="nav-link">Tentang</a>
+          <a href="#keunggulan" class="nav-link">Keunggulan</a>
+          <a href="#fasilitas" class="nav-link">Fasilitas</a>
+          <a href="#daftar" class="nav-link">Daftar</a>
+          <a href="#kontak" class="nav-link">Kontak</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="https://forms.gle/Nu8ejgBPy3v3GEDt9" class="hidden md:inline-block px-4 py-2 rounded-lg bg-emerald-600 text-white shadow hover:bg-emerald-700 transition">Daftar Sekarang</a>
+          <button id="menuBtn" class="md:hidden p-2 rounded-md border hover:bg-gray-50">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden border-t bg-white/95 backdrop-blur">
+      <div class="px-4 pt-4 pb-6 flex flex-col gap-3">
+        <a href="#about" class="block">Tentang</a>
+        <a href="#keunggulan" class="block">Keunggulan</a>
+        <a href="#fasilitas" class="block">Fasilitas</a>
+        <a href="#daftar" class="block">Daftar</a>
+        <a href="#kontak" class="block mt-2 px-4 py-2 bg-emerald-600 text-white rounded">Kontak</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+<section id="hero" class="fade-scroll">
+  <div class="max-w-6xl mx-auto px-4 py-20">
+    <h1 class="text-4xl font-extrabold text-emerald-800">Penerimaan Peserta Didik Baru</h1>
+    <p class="text-lg text-gray-700 mt-2">Tahun Ajaran 2026/2027</p>
+    <p class="mt-6 text-gray-700 max-w-2xl mx-auto">
+      SMP Sains Rouna — Islamic Boarding School yang memadukan pendidikan formal dan pesantren berbasis Ahlus Sunnah Wal Jama’ah.
+      Kami mencetak generasi unggul dalam ilmu, iman, dan akhlak.
+    </p>
+    <div class="mt-8 flex justify-center gap-4">
+      <a href="https://forms.gle/Nu8ejgBPy3v3GEDt9" class="px-6 py-3 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700 transition">Daftar Sekarang</a>
+      <a href="#about" class="px-6 py-3 border border-emerald-600 text-emerald-700 rounded-lg hover:bg-emerald-50 transition">Pelajari Lebih Lanjut</a>
+    </div>
+  </div>
+</section>
+
+
+  <!-- TENTANG SEKOLAH -->
+<section id="about" class="py-12 fade-scroll">
+  <div class="max-w-6xl mx-auto px-4 text-center">
+    <h2 class="text-3xl font-bold text-emerald-800 mb-10"><span>Tentang Sekolah</span></h2>
+    <div class="bg-white p-8 rounded-xl shadow-soft border-t-4 border-emerald-600">
+      <p class="text-gray-700 leading-relaxed text-justify">
+        <span class="font-semibold text-emerald-800">SMP Sains Rouna</span> adalah lembaga pendidikan berbasis <strong>boarding school</strong> 
+        yang mengintegrasikan pendidikan formal dan pesantren. Berdiri dengan semangat <em>Ahlus Sunnah Wal Jama’ah</em>, 
+        sekolah ini berkomitmen mencetak generasi unggul dalam <strong>ilmu, iman, dan akhlak</strong>.
+      </p>
+
+      <div class="grid lg:grid-cols-2 gap-8 mt-10">
+        <!-- VISI -->
+        <div class="bg-emerald-50 p-6 rounded-lg border border-emerald-100 shadow-sm hover:shadow-md transition text-justify">
+          <h3 class="text-xl font-semibold text-emerald-700 mb-3 flex items-center gap-2">
+            🌟 <span>Visi</span>
+          </h3>
+          <p class="text-gray-700 text-sm leading-relaxed">
+            Mencetak santri yang disiplin, berakhlakul karimah, intelektual, berprestasi, dan mandiri.
+          </p>
+        </div>
+
+        <!-- MISI -->
+        <div class="bg-emerald-50 p-6 rounded-lg border border-emerald-100 shadow-sm hover:shadow-md transition text-justify">
+          <h3 class="text-xl font-semibold text-emerald-700 mb-3 flex items-center gap-2">
+            🌿 <span>Misi</span>
+          </h3>
+          <ul class="space-y-2 text-gray-700 text-sm leading-relaxed">
+            <li>Menanamkan pendidikan karakter kepada santri.</li>
+            <li>Mengembangkan pendidikan yang berorientasi pada kualitas dan religiusitas.</li>
+            <li>Membentuk kader penerus yang memahami Al-Qur’an, Hadits, dan Kitab Kuning.</li>
+            <li>Mendidik santri agar siap berkhidmah kepada masyarakat, agama, nusa, dan bangsa.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section id="keunggulan" class="bg-emerald-50 py-12">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h2 class="text-2xl font-semibold text-emerald-800 mb-6 text-center">Keunggulan SMP Sains Rouna</h2>
+    <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10">
+      Kami menghadirkan pendidikan yang terpadu antara ilmu, iman, dan akhlak — mencetak generasi Qur’ani yang unggul, disiplin, dan berwawasan luas.
+    </p>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Afiliasi Pesantren</h3>
+        <p class="text-sm text-gray-700">Afiliasi dengan PP. Roudlotun Nafi'iyah yang berpaham Ahlus Sunnah Wal Jama'ah.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Bersanad Keilmuan</h3>
+        <p class="text-sm text-gray-700">Dibimbing oleh pengasuh bersanad keilmuan (S1 & S2 Maroko).</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Pendidikan Karakter</h3>
+        <p class="text-sm text-gray-700">Pendidikan karakter sosial dan spiritual yang kuat dengan pendampingan guru 24 jam.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Pembelajaran Terintegrasi</h3>
+        <p class="text-sm text-gray-700">Sistem pembelajaran interaktif, tematik, dan kolaboratif.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Program Literasi & Numerasi</h3>
+        <p class="text-sm text-gray-700">Unggul dalam literasi dan numerasi melalui program matrikulasi intensif.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Mata Pelajaran Prioritas</h3>
+        <p class="text-sm text-gray-700">Unggul dalam mata pelajaran MTK, Bahasa Indonesia, IPA, dan IPS.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Tahsin & Tahfidz Qur’an</h3>
+        <p class="text-sm text-gray-700">Tartil membaca dan menghafal Al-Qur'an dengan metode Qur'ani Sidogiri.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Pemahaman Kitab Kuning</h3>
+        <p class="text-sm text-gray-700">Mampu membaca dan memahami kitab kuning dengan metode Al-Miftah Sidogiri.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Hafalan Hadits Pilihan</h3>
+        <p class="text-sm text-gray-700">Menargetkan hafalan 100 hadits pilihan sebagai bagian dari pembentukan karakter santri.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Kemampuan Bahasa Asing</h3>
+        <p class="text-sm text-gray-700">Mahir berbahasa Inggris dan Arab dalam percakapan maupun tulisan.</p>
+      </div>
+
+      <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600">
+        <h3 class="font-semibold text-emerald-700 mb-2">Program Tahfidzul Qur’an</h3>
+        <p class="text-sm text-gray-700">Program unggulan Tahfidzul Qur’an untuk mencetak generasi hafidz dan hafidzah.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- FASILITAS -->
+  <section id="fasilitas" class="py-12 fade-scroll">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl font-semibold text-emerald-800 mb-6 text-center"><span>Fasilitas Sekolah</span></h2>
+      <p class="text-center text-gray-700 max-w-2xl mx-auto mb-10">
+        Fasilitas lengkap dan nyaman untuk mendukung pembelajaran serta kehidupan santri sehari-hari.
+      </p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">🧊 Kelas Ber-AC</h3>
+          <p class="text-sm text-gray-700">Ruang belajar sejuk, bersih, dan kondusif untuk menumbuhkan semangat belajar santri.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">🏠 Asrama Nyaman</h3>
+          <p class="text-sm text-gray-700">Dilengkapi kasur, bantal, lemari, dan lingkungan yang tertata rapi.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">🍽️ Makan & Laundry</h3>
+          <p class="text-sm text-gray-700">Makan 3 kali sehari dan layanan laundry rutin demi kenyamanan santri.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">🎓 Beasiswa Prestasi</h3>
+          <p class="text-sm text-gray-700">Gratis uang masuk dan biaya pendidikan bagi siswa berprestasi.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">💸 Cashback Pendaftar Awal</h3>
+          <p class="text-sm text-gray-700">Cashback Rp 2 juta untuk 10 pendaftar pertama.</p>
+        </div>
+        <div class="bg-white p-6 rounded-xl shadow-soft border-t-4 border-emerald-600 card-animate fade-scroll">
+          <h3 class="font-semibold text-emerald-700 mb-2">🕊️ Lingkungan Aman</h3>
+          <p class="text-sm text-gray-700">Suasana aman, nyaman, dan islami dengan pengawasan guru 24 jam.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="kontak" class="bg-black border-t py-10 text-white">
+    <div class="max-w-6xl mx-auto px-4 grid sm:grid-cols-2 gap-8">
+      <div>
+        <h3 class="font-semibold text-emerald-400">Kontak & Alamat</h3>
+        <p class="mt-3 text-sm">Telp: 0813-3393-6171</p>
+        <p class="mt-1 text-sm">Jl. Raya Tempel, RT 01 RW 08, Tempel, Legok, Kec. Gempol, Pasuruan, Jawa Timur, 67155</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-emerald-400">Afiliasi & Pengasuh</h3>
+        <p class="mt-3 text-sm">Pengasuh: GUS SABIQ / M. Sabiq Al Hadi, LC., MA. (Lulusan S1 & S2 Maroko)</p>
+        <p class="mt-2 text-sm">Afiliasi: PP. Roudlotun Nafi'iyah</p>
+      </div>
+    </div>
+    <p class="text-center text-sm text-gray-400 mt-8">© 2025 SMP Sains Rouna — PPDB 2025/2026</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+
+    // Fade animation on scroll
+    const faders = document.querySelectorAll('.fade-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    });
+    faders.forEach(fader => observer.observe(fader));
+  </script>
+</body>
+</html>
